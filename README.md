@@ -85,7 +85,7 @@ pip install -r requirements.txt
 
 3. Set up the MySQL database:
 - Create a new MySQL database
-- Update the database configuration in `config/database.py`
+- Copy `.env.example` to `.env` and fill in your own values
 - Run the SQL script in `database/init_database.sql`
 
 4. Run the application:
@@ -107,14 +107,18 @@ python run.py
 
 ## Configuration
 
-1. Database Configuration (`config/database.py`):
-```python
-DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'your_username',
-    'password': 'your_password',
-    'database': 'your_databasename'
-}
+The program reads the connection from a local file named `.env`, which git ignores:
+
+```bash
+cp .env.example .env
+```
+
+```ini
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=your_username
+DB_PASSWORD=your_password
+DB_NAME=hospital_management_system
 ```
 
 ## Usage
@@ -127,7 +131,7 @@ DB_CONFIG = {
 
 ## Security
 
-- Password fields are properly handled
+- The database password stays in the local `.env` file and is not part of the repository
 - Database connections are pooled and managed securely
 - Input validation and sanitization
 - Error handling and logging
