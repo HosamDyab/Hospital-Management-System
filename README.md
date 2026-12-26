@@ -1,3 +1,5 @@
+![Hospital Management System, by Hosam Dyab](docs/banner.webp)
+
 
 # Hospital Management System
 
@@ -6,7 +8,47 @@ A modern and user-friendly hospital management system built with Python and Tkin
 https://github.com/user-attachments/assets/667f4b0a-cd46-4b80-9a7f-9b4ee11b25ff
 
 
-![Screenshot of the application](docs/screenshot.webp)
+
+## Screens
+
+| Dashboard | Appointments |
+|---|---|
+| ![Dashboard](docs/dashboard.webp) | ![Appointments](docs/appointments.webp) |
+| **Doctors** | **Rooms** |
+| ![Doctors](docs/doctors.webp) | ![Rooms](docs/rooms.webp) |
+
+The records in the pictures are the sample data from `init_database.sql`.
+
+## How it works
+
+```mermaid
+flowchart LR
+    U([User]) --> W[Welcome screen]
+    W --> A[Application window]
+    A --> D[Dashboard]
+    A --> T[Table view: search, save, update, delete]
+    D --> M[DatabaseManager]
+    T --> M
+    M --> P[(Connection pool)]
+    P --> Q[(MySQL)]
+```
+
+### Data model
+
+```mermaid
+erDiagram
+    DEPARTMENT ||--o{ STAFF : employs
+    DEPARTMENT ||--o{ DOCTOR : has
+    DEPARTMENT ||--o{ ROOM : contains
+    STAFF ||--o| DOCTOR : "is a"
+    DOCTOR ||--o{ DOCTOR : supervises
+    DOCTOR ||--o{ PATIENT : treats
+    ROOM ||--o{ PATIENT : hosts
+    PATIENT ||--o{ APPOINTMENT : books
+    DOCTOR ||--o{ APPOINTMENT : attends
+    PATIENT ||--o{ BILLING : receives
+    PATIENT ||--o{ DEPENDENTS : has
+```
 
 ## Features
 
