@@ -5,6 +5,9 @@ A modern and user-friendly hospital management system built with Python and Tkin
 
 https://github.com/user-attachments/assets/667f4b0a-cd46-4b80-9a7f-9b4ee11b25ff
 
+
+![Screenshot of the application](docs/screenshot.webp)
+
 ## Features
 
 - Modern and intuitive user interface
